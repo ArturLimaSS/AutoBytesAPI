@@ -11,3 +11,5 @@ require base_path('app/Domain/User/Routes/UserRoutes.php');
 require base_path('app/Domain/Veiculo/Routes/VeiculoRoutes.php');
 
 require base_path('app/Domain/Avarias/Routes/AvariasRoutes.php');
+
+require base_path('app/Domain/Servico/Routes/ServicoRoutes.php');

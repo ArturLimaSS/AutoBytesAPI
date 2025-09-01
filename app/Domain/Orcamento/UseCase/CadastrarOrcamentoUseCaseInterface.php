@@ -1,11 +1,12 @@
 <?php
 
+declare(strict_types = 1);
+
 namespace App\Domain\Orcamento\UseCase;
 
-use Illuminate\Pagination\LengthAwarePaginator;
-use Illuminate\Support\Collection;
+use App\Domain\Orcamento\Entity\Orcamento;
 
 interface CadastrarOrcamentoUseCaseInterface
 {
-    public function execute();
+    public function execute(array $dados): Orcamento;
 }
