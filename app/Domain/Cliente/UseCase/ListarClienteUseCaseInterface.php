@@ -7,5 +7,5 @@ use Illuminate\Support\Collection;
 
 interface ListarClienteUseCaseInterface
 {
-    public function execute(): array|LengthAwarePaginator|Collection;
+    public function execute(array $dados): array|LengthAwarePaginator|Collection;
 }

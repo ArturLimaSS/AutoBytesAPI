@@ -17,7 +17,7 @@ class OrcamentoRepository implements OrcamentoRepositoryInterface
     {
     }
 
-    public function listar(): array | Collection | LengthAwarePaginator
+    public function listar(array $dados): array | Collection | LengthAwarePaginator
     {
     }
 

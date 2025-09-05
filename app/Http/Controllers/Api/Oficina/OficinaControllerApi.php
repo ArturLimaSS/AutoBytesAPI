@@ -1,11 +1,12 @@
 <?php
 
+declare(strict_types = 1);
+
 namespace App\Http\Controllers\Api\Oficina;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 
-class OficinaController extends Controller
+class OficinaControllerApi extends Controller
 {
     //
 }

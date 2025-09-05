@@ -51,4 +51,69 @@ class Cliente extends Entity
         $this->estado       = $dados["estado"] ?? null;
         $this->ativo        = $dados["ativo"] ?? true;
     }
+
+    public function id()
+    {
+        return $this->id;
+    }
+
+    public function cliente_nome()
+    {
+        return $this->cliente_nome;
+    }
+
+    public function oficina_id()
+    {
+        return $this->oficina_id;
+    }
+
+    public function cpf()
+    {
+        return $this->cpf;
+    }
+
+    public function telefone()
+    {
+        return $this->telefone;
+    }
+
+    public function email()
+    {
+        return $this->email;
+    }
+
+    public function cep()
+    {
+        return $this->cep;
+    }
+
+    public function rua()
+    {
+        return $this->rua;
+    }
+
+    public function numero()
+    {
+        return $this->numero;
+    }
+
+    public function bairro()
+    {
+        return $this->bairro;
+    }
+
+    public function cidade()
+    {
+        return $this->cidade;
+    }
+
+    public function estado()
+    {
+        return $this->estado;
+    }
+
+    public function ativo()
+    {
+        return $this->ativo;
+    }
 }

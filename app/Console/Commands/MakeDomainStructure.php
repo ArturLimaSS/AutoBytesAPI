@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types = 1);
+
 namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
@@ -26,9 +28,8 @@ class MakeDomainStructure extends Command
      */
     public function handle()
     {
-        $name = ucfirst($this->argument("name"));
+        $name     = ucfirst($this->argument("name"));
         $basePath = app_path("Domain/{$name}");
-
 
         $folders = [
             "Entity",
@@ -42,7 +43,8 @@ class MakeDomainStructure extends Command
 
         foreach ($folders as $folder) {
             $path = "{$basePath}/{$folder}";
-            if (!File::exists($path)) {
+
+            if (! File::exists($path)) {
                 File::makeDirectory($path, 0755, true);
             } else {
                 $this->warn("Já existe: {$path}");
@@ -50,20 +52,23 @@ class MakeDomainStructure extends Command
             switch ($folder) {
                 case "Entity":
                     $entityPath = "{$path}/{$name}.php";
-                    if (!File::exists($entityPath)) {
+
+                    if (! File::exists($entityPath)) {
                         File::put($entityPath, $this->getEntityStub($name));
                         $this->info("Criado: {$entityPath}");
                     }
+
                     break;
                 case "Repository":
-                    $interfacePath = "{$path}/{$name}RepositoryInterface.php";
+                    $interfacePath  = "{$path}/{$name}RepositoryInterface.php";
                     $repositoryPath = "{$path}/{$name}Repository.php";
-                    if (!File::exists($interfacePath)) {
+
+                    if (! File::exists($interfacePath)) {
                         File::put($interfacePath, $this->getRepositoryInterfaceStub($name));
                         $this->info("Criado: {$interfacePath}");
                     }
 
-                    if (!File::exists($repositoryPath)) {
+                    if (! File::exists($repositoryPath)) {
                         File::put($repositoryPath, $this->getRepositoryStub($name));
                         $this->info("Criado: {$repositoryPath}");
                     }
@@ -73,7 +78,8 @@ class MakeDomainStructure extends Command
                 case "DTO":
 
                     $entityPath = "{$path}/Listar{$name}DTO.php";
-                    if (!File::exists($entityPath)) {
+
+                    if (! File::exists($entityPath)) {
                         File::put($entityPath, $this->getDtoStub($name));
                         $this->info("Criado: {$entityPath}");
                     }
@@ -82,18 +88,19 @@ class MakeDomainStructure extends Command
                 case "Routes":
 
                     $routeFilePath = "{$path}/{$name}Routes.php";
-                    $routeInclude = "require base_path('app/Domain/{$name}/Routes/{$name}Routes.php');";
+                    $routeInclude  = "require base_path('app/Domain/{$name}/Routes/{$name}Routes.php');";
 
-                    $apiRoutesPath = base_path('routes/api.php');
+                    $apiRoutesPath    = base_path('routes/api.php');
                     $apiRoutesContent = File::get($apiRoutesPath);
 
-                    if (!str_contains($apiRoutesContent, $routeInclude)) {
+                    if (! str_contains($apiRoutesContent, $routeInclude)) {
                         File::append($apiRoutesPath, PHP_EOL . $routeInclude . PHP_EOL);
                         $this->info("Adicionado require em routes/api.php");
                     } else {
                         $this->warn("O require para {$name} já existe em routes/api.php");
                     }
-                    if (!File::exists($routeFilePath)) {
+
+                    if (! File::exists($routeFilePath)) {
                         $routeFileStub = $this->getRouteStub($name);
                         File::put($routeFilePath, $routeFileStub);
                         $this->info("Criado: {$routeFilePath}");
@@ -105,78 +112,81 @@ class MakeDomainStructure extends Command
                         "Listar",
                         "Cadastrar",
                         "Atualizar",
-                        "Excluir"
+                        "Excluir",
                     ];
 
                     foreach ($metodos as $metodo) {
-                        $useCasePath = "{$path}/{$metodo}{$name}UseCase.php";
+                        $useCasePath   = "{$path}/{$metodo}{$name}UseCase.php";
                         $interfacePath = "{$path}/{$metodo}{$name}UseCaseInterface.php";
                         switch ($metodo) {
                             case "Listar":
-                                if (!File::exists($interfacePath)) {
+                                if (! File::exists($interfacePath)) {
                                     File::put($interfacePath, $this->getListarUseCaseInterfaceStub($name));
                                     $this->info("Criado: {$interfacePath}");
                                 }
 
-                                if (!File::exists($useCasePath)) {
+                                if (! File::exists($useCasePath)) {
                                     File::put($useCasePath, $this->getListarUseCaseStub($name));
                                     $this->info("Criado: {$useCasePath}");
                                 }
+
                                 break;
                             case "Cadastrar":
 
-                                if (!File::exists($interfacePath)) {
+                                if (! File::exists($interfacePath)) {
                                     File::put($interfacePath, $this->getCadastrarUseCaseInterfaceStub($name));
                                     $this->info("Criado: {$interfacePath}");
                                 }
 
-                                if (!File::exists($useCasePath)) {
+                                if (! File::exists($useCasePath)) {
                                     File::put($useCasePath, $this->getCadastrarUseCaseStub($name));
                                     $this->info("Criado: {$useCasePath}");
                                 }
+
                                 break;
                             case "Atualizar":
 
-                                if (!File::exists($interfacePath)) {
+                                if (! File::exists($interfacePath)) {
                                     File::put($interfacePath, $this->getAtualizarUseCaseInterfaceStub($name));
                                     $this->info("Criado: {$interfacePath}");
                                 }
 
-                                if (!File::exists($useCasePath)) {
+                                if (! File::exists($useCasePath)) {
                                     File::put($useCasePath, $this->getAtualizarUseCaseStub($name));
                                     $this->info("Criado: {$useCasePath}");
                                 }
+
                                 break;
                             case "Excluir":
 
-                                if (!File::exists($interfacePath)) {
+                                if (! File::exists($interfacePath)) {
                                     File::put($interfacePath, $this->getExcluirUseCaseInterfaceStub($name));
                                     $this->info("Criado: {$interfacePath}");
                                 }
 
-
-                                if (!File::exists($useCasePath)) {
+                                if (! File::exists($useCasePath)) {
                                     File::put($useCasePath, $this->getExcluirUseCaseStub($name));
                                     $this->info("Criado: {$useCasePath}");
                                 }
-                                break;
-                        }
-                        ;
-                    }
 
+                                break;
+                        };
+                    }
 
                     break;
             }
         }
 
         $this->info("Estrutura de domínio '{$name}' criada com sucesso!");
+
         return 0;
     }
 
     private function getRouteStub($name)
     {
-        $prefix = strtolower($name);
+        $prefix        = strtolower($name);
         $routeFileStub = "<?php\n\nnamespace App\Domain\\{$name}\Routes;\n\n\n\nuse Illuminate\\Support\\Facades\\Route;\n\nRoute::middleware('auth:sanctum')->group(function () {\nRoute::group(['prefix' => '{$prefix}'], function () {\n// Add your {$name} routes here\n});\n});\n";
+
         return $routeFileStub;
     }
 
@@ -195,7 +205,6 @@ class {$name} extends Entity
 }
 PHP;
     }
-
 
     private function getDtoStub($name)
     {
@@ -292,7 +301,7 @@ use Illuminate\Support\Collection;
 
 interface Listar{$name}UseCaseInterface
 {
-    public function execute(): array|LengthAwarePaginator|Collection;
+    public function execute(array $dados): array|LengthAwarePaginator|Collection;
 }
 PHP;
     }
@@ -320,10 +329,6 @@ class Listar{$name}UseCase implements Listar{$name}UseCaseInterface
 }
 PHP;
     }
-
-
-
-
 
     // Cadastrar
 
@@ -402,9 +407,7 @@ class Atualizar{$name}UseCase implements Atualizar{$name}UseCaseInterface
 PHP;
     }
 
-
     // Excluir
-
 
     public function getExcluirUseCaseInterfaceStub($name)
     {

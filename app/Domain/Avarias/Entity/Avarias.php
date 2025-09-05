@@ -29,4 +29,23 @@ class Avarias extends Entity
         $this->detalhes     = $dados["detalhes"] ?? null;
         $this->ativo        = $dados["ativo"] ?? null;
     }
+
+public function id(){
+    return $this->id
+}
+public function orcamento_id(){
+    return $this->orcamento_id
+}
+public function oficina_id(){
+    return $this->oficina_id
+}
+public function peca(){
+    return $this->peca
+}
+public function detalhes(){
+    return $this->detalhes
+}
+public function ativo(){
+    return $this->ativo
+}
 }

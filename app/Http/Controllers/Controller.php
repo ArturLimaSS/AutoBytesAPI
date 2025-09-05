@@ -24,8 +24,8 @@ abstract class Controller
     public function useCase(
         string $interfaceName,
         array $dados = [],
-        string $error_message = "Ocorreu um erro ao tentar executar esta acao.",
-        string $success_message = "Acao executada com sucesso!"
+        string $error_message = "Ocorreu um erro ao tentar executar esta ação.",
+        string $success_message = "Ação executada com sucesso!"
     ): JsonResponse {
         if (! interface_exists($interfaceName)) {
             throw new Exception("A interface {$interfaceName} nao existe", 500);
@@ -43,10 +43,9 @@ abstract class Controller
             DB::commit();
 
             return response()->json(
-                [
+                array_merge([
                     "message" => $success_message,
-                    "data"    => $resultado,
-                ],
+                ], $resultado),
                 200
             );
         } catch (Throwable $th) {

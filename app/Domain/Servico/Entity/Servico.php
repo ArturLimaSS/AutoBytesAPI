@@ -29,4 +29,34 @@ class Servico extends Entity
         $this->nome         = $dados["nome"] ?? null;
         $this->ativo        = $dados["ativo"] ?? null;
     }
+
+    public function id()
+    {
+        return $this->id;
+    }
+
+    public function orcamento_id()
+    {
+        return $this->orcamento_id;
+    }
+
+    public function peca()
+    {
+        return $this->peca;
+    }
+
+    public function preco()
+    {
+        return $this->preco;
+    }
+
+    public function nome()
+    {
+        return $this->nome;
+    }
+
+    public function ativo()
+    {
+        return $this->ativo;
+    }
 }

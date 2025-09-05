@@ -32,4 +32,39 @@ class Veiculo extends Entity
         $this->cor        = $dados["cor"] ?? null;
         $this->cliente_id = $dados["cliente_id"] ?? null;
     }
+
+    public function id()
+    {
+        return $this->id;
+    }
+
+    public function placa()
+    {
+        return $this->placa;
+    }
+
+    public function ano()
+    {
+        return $this->ano;
+    }
+
+    public function modelo()
+    {
+        return $this->modelo;
+    }
+
+    public function marca()
+    {
+        return $this->marca;
+    }
+
+    public function cor()
+    {
+        return $this->cor;
+    }
+
+    public function cliente_id()
+    {
+        return $this->cliente_id;
+    }
 }

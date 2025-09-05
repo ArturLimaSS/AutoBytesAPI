@@ -12,7 +12,7 @@ interface OrcamentoRepositoryInterface
 {
     // Métodos esperados para o repositório de Orcamento
 
-    public function listar(): array | Collection | LengthAwarePaginator;
+    public function listar(array $dados): array | Collection | LengthAwarePaginator;
 
     public function cadastrar(Orcamento $orcamento);
 
